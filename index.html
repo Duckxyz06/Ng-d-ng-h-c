@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Speech Acts & Events – Hành Động Ngôn Ngữ & Sự Kiện Lời Nói</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=Fira+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --navy:#0F2044; --blue:#1A3F7A; --blue2:#2255A4; --sky:#3B82F6; --sky-lt:#EFF6FF;
+  --gold:#D4A017; --gold-lt:#FEF9E7; --teal:#0D7377; --teal-lt:#E6F7F7;
+  --purple:#5B2D8E; --purple-lt:#F3EEF9; --green:#166534; --green-lt:#F0FDF4;
+  --orange:#C2410C; --orange-lt:#FFF7ED; --red:#9B1C1C; --red-lt:#FEF2F2;
+  --gray1:#111827; --gray2:#374151; --gray3:#6B7280; --gray4:#D1D5DB; --gray5:#F9FAFB;
+  --font:'Be Vietnam Pro',sans-serif; --mono:'Fira Mono',monospace;
+  --r:12px; --r-sm:8px;
+}
+html { scroll-behavior: smooth; }
+body { font-family:var(--font); background:#0F2044; color:var(--gray1); font-size:15px; line-height:1.6; min-height:100vh; }
+
+.topnav { position:fixed; top:0; left:0; right:0; z-index:1000; background:rgba(15,32,68,.97); backdrop-filter:blur(12px); border-bottom:1px solid rgba(255,255,255,.1); padding:0 20px; height:60px; display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.topnav-brand { display:flex; align-items:center; gap:10px; color:#fff; font-weight:900; font-size:16px; white-space:nowrap; }
+.brand-icon { width:34px; height:34px; background:var(--sky); border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:18px; flex-shrink:0; }
+.nav-center { display:flex; align-items:center; gap:4px; overflow-x:auto; scrollbar-width:none; flex:1; justify-content:center; }
+.nav-center::-webkit-scrollbar { display:none; }
+.nav-pill { padding:5px 14px; border-radius:50px; border:1px solid rgba(255,255,255,.18); color:rgba(255,255,255,.7); font-size:12px; font-weight:700; cursor:pointer; white-space:nowrap; transition:all .2s; background:transparent; font-family:var(--font); }
+.nav-pill:hover,.nav-pill.active { background:var(--sky); border-color:var(--sky); color:#fff; }
+.lang-toggle { display:flex; align-items:center; background:rgba(255,255,255,.1); border-radius:50px; padding:3px; gap:2px; border:1px solid rgba(255,255,255,.15); flex-shrink:0; }
+.lang-btn { padding:5px 13px; border-radius:50px; border:none; cursor:pointer; font-size:12px; font-weight:800; font-family:var(--font); transition:all .2s; background:transparent; color:rgba(255,255,255,.6); display:flex; align-items:center; gap:5px; }
+.lang-btn.active { background:#fff; color:var(--navy); }
+.lang-btn .flag { font-size:14px; }
+
+.wrapper { max-width:960px; margin:0 auto; padding:80px 16px 60px; }
+
+.hero { background:linear-gradient(135deg,#0F2044 0%,#1A3F7A 60%,#2255A4 100%); border-radius:20px; padding:48px 36px; margin-bottom:24px; position:relative; overflow:hidden; text-align:center; border:1px solid rgba(255,255,255,.12); }
+.hero::before { content:''; position:absolute; top:-60px; right:-60px; width:260px; height:260px; border-radius:50%; background:radial-gradient(circle,rgba(59,130,246,.2) 0%,transparent 70%); }
+.hero::after { content:''; position:absolute; bottom:-40px; left:-40px; width:200px; height:200px; border-radius:50%; background:radial-gradient(circle,rgba(212,160,23,.15) 0%,transparent 70%); }
+.hero-tag { display:inline-block; background:rgba(59,130,246,.25); border:1px solid rgba(59,130,246,.4); border-radius:50px; padding:5px 16px; font-size:12px; font-weight:800; color:#93C5FD; letter-spacing:1px; text-transform:uppercase; margin-bottom:16px; }
+.hero h1 { font-size:clamp(26px,5.5vw,48px); font-weight:900; color:#fff; letter-spacing:-1px; line-height:1.1; margin-bottom:8px; position:relative; z-index:1; }
+.hero-sub { font-size:clamp(14px,3vw,18px); color:rgba(255,255,255,.65); font-weight:600; margin-bottom:24px; position:relative; z-index:1; }
+.hero-meta { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:10px; position:relative; z-index:1; }
+.hero-chip { background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.2); border-radius:8px; padding:7px 14px; color:#fff; font-size:13px; font-weight:600; }
+
+.toc { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:10px; margin-bottom:32px; }
+.toc-item { background:#fff; border-radius:var(--r); padding:14px 16px; display:flex; align-items:center; gap:12px; cursor:pointer; border:2px solid var(--gray4); transition:all .2s; text-decoration:none; color:var(--gray1); }
+.toc-item:hover { border-color:var(--sky); box-shadow:0 4px 16px rgba(59,130,246,.15); transform:translateY(-2px); }
+.toc-num { width:32px; height:32px; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:900; color:#fff; flex-shrink:0; }
+.toc-label { font-size:13px; font-weight:700; line-height:1.3; }
+.toc-sub { font-size:11px; font-weight:500; color:var(--gray3); margin-top:2px; }
+
+.section { margin-bottom:32px; scroll-margin-top:72px; }
+.section-header { display:flex; align-items:center; gap:12px; padding:14px 20px; border-radius:var(--r) var(--r) 0 0; color:#fff; font-size:16px; font-weight:900; text-transform:uppercase; letter-spacing:.4px; }
+.section-body { background:#fff; border-radius:0 0 var(--r) var(--r); border:2px solid; border-top:none; overflow:hidden; }
+.sh-num { min-width:30px; height:30px; padding:0 6px; background:rgba(255,255,255,.2); border-radius:6px; display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:900; flex-shrink:0; }
+.c-blue .section-header{background:var(--blue2)} .c-blue .section-body{border-color:var(--blue2)}
+.c-teal .section-header{background:var(--teal)} .c-teal .section-body{border-color:var(--teal)}
+.c-purple .section-header{background:var(--purple)} .c-purple .section-body{border-color:var(--purple)}
+.c-navy .section-header{background:var(--navy)} .c-navy .section-body{border-color:var(--navy)}
+.c-green .section-header{background:var(--green)} .c-green .section-body{border-color:var(--green)}
+.c-orange .section-header{background:var(--orange)} .c-orange .section-body{border-color:var(--orange)}
+.c-red .section-header{background:var(--red)} .c-red .section-body{border-color:var(--red)}
+
+.concepts-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); }
+.concept-card { padding:18px 20px; border-bottom:1px solid #F3F4F6; border-right:1px solid #F3F4F6; transition:background .15s; }
+.concept-card:hover { background:#F9FAFB; }
+.concept-full { padding:20px 24px; border-bottom:1px solid #F3F4F6; }
+.concept-full:last-child { border-bottom:none; }
+.cc-num-row { display:flex; align-items:center; gap:8px; margin-bottom:8px; }
+.cc-num { width:26px; height:26px; border-radius:6px; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:900; color:#fff; flex-shrink:0; }
+.cc-title { font-size:14px; font-weight:900; }
+.cc-subtitle { font-size:11px; font-weight:600; color:var(--gray3); font-style:italic; }
+.cc-def { font-size:13px; color:var(--gray2); line-height:1.55; margin-bottom:8px; }
+.cc-examples { margin-top:8px; }
+.cc-ex-label { font-size:10.5px; font-weight:800; text-transform:uppercase; letter-spacing:.5px; color:var(--gray3); margin-bottom:5px; }
+.cc-ex-item { background:#F9FAFB; border-radius:6px; padding:7px 10px; margin-bottom:5px; font-size:12.5px; border-left:3px solid var(--gray4); }
+.cc-ex-item .en { color:var(--gray2); font-weight:600; }
+.cc-ex-item .vi { color:var(--gray3); font-size:12px; font-style:italic; margin-top:2px; }
+.ex-highlight { display:inline-block; background:#DBEAFE; color:var(--blue2); border-radius:4px; padding:1px 6px; font-weight:800; font-family:var(--mono); font-size:12px; }
+.ex-arrow { color:var(--sky); font-weight:900; margin:0 3px; }
+.sub-title { font-size:14px; font-weight:900; margin-bottom:12px; text-transform:uppercase; letter-spacing:.3px; }
+.sub-title2 { font-size:13px; font-weight:800; color:var(--gray2); margin:14px 0 8px; }
+
+.subtype-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:8px; margin-top:8px; }
+.subtype-box { border-radius:var(--r-sm); overflow:hidden; border:1.5px solid var(--gray4); }
+.subtype-box-h { padding:6px 10px; font-size:11.5px; font-weight:900; color:#fff; text-transform:uppercase; letter-spacing:.3px; }
+.subtype-box-b { padding:8px 10px; font-size:12px; color:var(--gray2); line-height:1.5; }
+
+.bi-table { width:100%; border-collapse:collapse; font-size:13px; }
+.bi-table th { padding:10px 14px; background:var(--gray5); font-weight:900; font-size:12px; text-transform:uppercase; letter-spacing:.4px; color:var(--gray2); border-bottom:2px solid var(--gray4); text-align:left; }
+.bi-table td { padding:10px 14px; border-bottom:1px solid #F3F4F6; vertical-align:top; line-height:1.5; }
+.bi-table tr:last-child td { border-bottom:none; }
+.bi-table tr:nth-child(even) td { background:#FAFAFA; }
+.tbl-wrap { overflow-x:auto; }
+
+.def-box { border-radius:var(--r-sm); padding:12px 16px; margin-bottom:12px; border-left:4px solid; font-size:13.5px; }
+.def-box.blue{background:var(--sky-lt);border-color:var(--sky);color:var(--blue)}
+.def-box.teal{background:var(--teal-lt);border-color:var(--teal);color:var(--teal)}
+.def-box.purple{background:var(--purple-lt);border-color:var(--purple);color:var(--purple)}
+.def-box.green{background:var(--green-lt);border-color:var(--green);color:var(--green)}
+.def-box.gold{background:var(--gold-lt);border-color:var(--gold);color:#92400E}
+.def-box.orange{background:var(--orange-lt);border-color:var(--orange);color:var(--orange)}
+.def-box.red{background:var(--red-lt);border-color:var(--red);color:var(--red)}
+
+.compare-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px; }
+.compare-grid.three { grid-template-columns:repeat(3,1fr); }
+.compare-box { border-radius:var(--r-sm); overflow:hidden; border:2px solid; }
+.compare-box-h { padding:8px 12px; font-size:12.5px; font-weight:900; color:#fff; text-align:center; }
+.compare-box-b { padding:10px 12px; font-size:12.5px; color:var(--gray2); line-height:1.55; }
+.cb-blue{border-color:var(--blue2)} .cb-blue .compare-box-h{background:var(--blue2)} .cb-blue .compare-box-b{background:var(--sky-lt)}
+.cb-teal{border-color:var(--teal)} .cb-teal .compare-box-h{background:var(--teal)} .cb-teal .compare-box-b{background:var(--teal-lt)}
+.cb-purple{border-color:var(--purple)} .cb-purple .compare-box-h{background:var(--purple)} .cb-purple .compare-box-b{background:var(--purple-lt)}
+.cb-green{border-color:var(--green)} .cb-green .compare-box-h{background:var(--green)} .cb-green .compare-box-b{background:var(--green-lt)}
+.cb-orange{border-color:var(--orange)} .cb-orange .compare-box-h{background:var(--orange)} .cb-orange .compare-box-b{background:var(--orange-lt)}
+.cb-gold{border-color:var(--gold)} .cb-gold .compare-box-h{background:var(--gold)} .cb-gold .compare-box-b{background:var(--gold-lt)}
+.cb-red{border-color:var(--red)} .cb-red .compare-box-h{background:var(--red)} .cb-red .compare-box-b{background:var(--red-lt)}
+
+.role-item { display:grid; grid-template-columns:120px 1fr; gap:10px; align-items:start; padding:10px 14px; border-bottom:1px solid #F3F4F6; }
+.role-item:last-child { border-bottom:none; }
+.role-tag { border-radius:6px; padding:4px 8px; font-size:11.5px; font-weight:900; color:#fff; text-align:center; }
+.role-content { font-size:13px; color:var(--gray2); line-height:1.5; }
+.role-ex { font-family:var(--mono); font-size:12px; color:var(--gray3); margin-top:3px; }
+
+.dialog { background:var(--gray5); border-radius:var(--r-sm); padding:12px 16px; font-size:13px; margin:8px 0; }
+.dialog .line { padding:3px 0; }
+.dialog .who { font-weight:900; color:var(--blue2); display:inline-block; min-width:70px; }
+.dialog .note { color:var(--orange); font-size:11.5px; font-weight:700; font-style:italic; margin-left:6px; }
+
+.steps { display:grid; gap:8px; margin-top:8px; }
+.step { display:grid; grid-template-columns:34px 1fr; gap:10px; align-items:start; background:var(--gray5); border-radius:var(--r-sm); padding:10px 12px; border:1.5px solid var(--gray4); font-size:13px; }
+.step-n { width:28px; height:28px; border-radius:50%; background:var(--navy); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:900; font-size:13px; }
+
+/* QUIZ */
+.quiz-q { padding:16px 22px; border-bottom:1px solid #F3F4F6; }
+.quiz-q:last-child { border-bottom:none; }
+.quiz-text { font-weight:800; font-size:14px; margin-bottom:10px; }
+.quiz-opts { display:grid; gap:6px; }
+.quiz-opt { text-align:left; padding:9px 14px; border-radius:var(--r-sm); border:2px solid var(--gray4); background:#fff; cursor:pointer; font-family:var(--font); font-size:13px; font-weight:600; color:var(--gray2); transition:all .15s; }
+.quiz-opt:hover:not(:disabled) { border-color:var(--sky); background:var(--sky-lt); }
+.quiz-opt.correct { border-color:#16A34A; background:#DCFCE7; color:#166534; }
+.quiz-opt.wrong { border-color:#DC2626; background:#FEE2E2; color:#991B1B; }
+.quiz-exp { display:none; margin-top:8px; font-size:12.5px; padding:8px 12px; border-radius:var(--r-sm); background:var(--gold-lt); color:#92400E; }
+.quiz-bar { display:flex; align-items:center; justify-content:space-between; padding:14px 22px; background:var(--gray5); gap:12px; flex-wrap:wrap; }
+.quiz-score { font-weight:900; font-size:14px; color:var(--navy); }
+.quiz-reset { padding:7px 18px; border-radius:50px; border:none; background:var(--sky); color:#fff; font-weight:800; font-family:var(--font); cursor:pointer; font-size:12.5px; }
+
+.vi-only { display:none; } .en-only { display:inline; }
+body.lang-vi .vi-only { display:inline; } body.lang-vi .en-only { display:none; }
+.vi-block { display:none; } .en-block { display:block; }
+body.lang-vi .vi-block { display:block; } body.lang-vi .en-block { display:none; }
+
+.summary-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); }
+.sum-item { padding:16px 18px; border-right:1px solid #F3F4F6; border-bottom:1px solid #F3F4F6; text-align:center; }
+.sum-icon { font-size:28px; margin-bottom:8px; }
+.sum-title { font-size:13px; font-weight:900; margin-bottom:4px; }
+.sum-text { font-size:12px; color:var(--gray3); line-height:1.4; }
+
+.footer { background:rgba(255,255,255,.05); border-top:1px solid rgba(255,255,255,.1); border-radius:16px; padding:20px 24px; text-align:center; color:rgba(255,255,255,.5); font-size:13px; margin-top:16px; }
+.footer strong { color:rgba(255,255,255,.8); }
+
+@media (max-width:600px) {
+  .topnav { padding:0 12px; }
+  .topnav-brand span:not(.brand-icon) { display:none; }
+  .nav-center { display:none; }
+  .wrapper { padding:70px 10px 40px; }
+  .hero { padding:32px 20px; }
+  .concepts-grid,.compare-grid,.compare-grid.three,.subtype-grid { grid-template-columns:1fr; }
+  .summary-grid { grid-template-columns:1fr 1fr; }
+  .section-header { font-size:13px; }
+  .role-item { grid-template-columns:1fr; }
+  .lang-btn span:not(.flag) { display:none; }
+}
+@media (max-width:768px) { .toc { grid-template-columns:1fr 1fr; } }
+
+.progress-bar { position:fixed; top:60px; left:0; right:0; height:3px; z-index:999; }
+.progress-fill { height:100%; background:linear-gradient(90deg,var(--sky),var(--gold)); width:0%; transition:width .1s; }
+.back-top { position:fixed; bottom:24px; right:20px; z-index:900; width:44px; height:44px; background:var(--sky); border-radius:50%; display:flex; align-items:center; justify-content:center; color:#fff; font-size:18px; cursor:pointer; border:none; box-shadow:0 4px 16px rgba(59,130,246,.4); opacity:0; pointer-events:none; transition:opacity .3s,transform .2s; }
+.back-top.visible { opacity:1; pointer-events:auto; }
+</style>
+</head>
+<body>
+
+<div class="progress-bar"><div class="progress-fill" id="progress"></div></div>
+
+<nav class="topnav">
+  <div class="topnav-brand"><div class="brand-icon">🗣️</div><span>Speech Acts &amp; Events</span></div>
+  <div class="nav-center">
+    <button class="nav-pill active" onclick="goTo('#acts')"><span class="en-only">Speech Acts</span><span class="vi-only">Hành động lời nói</span></button>
+    <button class="nav-pill" onclick="goTo('#dim')"><span class="en-only">3 Dimensions</span><span class="vi-only">3 Bình diện</span></button>
+    <button class="nav-pill" onclick="goTo('#ifid')">IFIDs</button>
+    <button class="nav-pill" onclick="goTo('#felicity')"><span class="en-only">Felicity</span><span class="vi-only">Điều kiện</span></button>
+    <button class="nav-pill" onclick="goTo('#perf')"><span class="en-only">Performative</span><span class="vi-only">Giả thuyết</span></button>
+    <button class="nav-pill" onclick="goTo('#class')"><span class="en-only">Classification</span><span class="vi-only">Phân loại</span></button>
+    <button class="nav-pill" onclick="goTo('#direct')"><span class="en-only">Direct/Indirect</span><span class="vi-only">Trực/Gián tiếp</span></button>
+    <button class="nav-pill" onclick="goTo('#events')"><span class="en-only">Speech Events</span><span class="vi-only">Sự kiện</span></button>
+    <button class="nav-pill" onclick="goTo('#quiz')">Quiz</button>
+  </div>
+  <div class="lang-toggle">
+    <button class="lang-btn active" id="btn-en" onclick="setLang('en')"><span class="flag">🇬🇧</span><span>EN</span></button>
+    <button class="lang-btn" id="btn-vi" onclick="setLang('vi')"><span class="flag">🇻🇳</span><span>VI</span></button>
+  </div>
+</nav>
+
+<div class="wrapper">
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-tag">Group 6 · Nhóm 6</div>
+  <h1>SPEECH ACTS &amp; EVENTS</h1>
+  <div class="hero-sub en-block">Pragmatics · Chapter 6 — Doing Things with Words</div>
+  <div class="hero-sub vi-block">Ngữ Dụng Học · Chương 6 — Dùng Lời Nói Để Hành Động</div>
+  <div class="hero-meta">
+    <div class="hero-chip">👨‍🎓 Dương Minh Mẫn (<span class="en-only">Leader</span><span class="vi-only">Nhóm trưởng</span>)</div>
+    <div class="hero-chip">👨‍🎓 Nguyễn Việt Đức</div>
+    <div class="hero-chip">👩‍🎓 Hồ Thị Thu Vân</div>
+    <div class="hero-chip">👨‍🎓 Bùi Thái Nguyên</div>
+    <div class="hero-chip">📚 <span class="en-only">Lecturer:</span><span class="vi-only">Giảng viên:</span> M.A. Nguyễn Ngọc Anh</div>
+  </div>
+</div>
+
+<!-- TOC -->
+<div class="toc">
+  <a class="toc-item" href="#acts"><div class="toc-num" style="background:#2255A4">1.1</div><div><div class="toc-label en-block">Speech Acts</div><div class="toc-label vi-block">Hành động lời nói</div><div class="toc-sub en-block">Definition</div><div class="toc-sub vi-block">Định nghĩa</div></div></a>
+  <a class="toc-item" href="#dim"><div class="toc-num" style="background:#0D7377">1.2</div><div><div class="toc-label en-block">Three Dimensions</div><div class="toc-label vi-block">Ba bình diện</div><div class="toc-sub en-block">Loc · Illoc · Perloc</div><div class="toc-sub vi-block">Tại lời · Ngoài lời…</div></div></a>
+  <a class="toc-item" href="#ifid"><div class="toc-num" style="background:#5B2D8E">1.3</div><div><div class="toc-label">IFIDs</div><div class="toc-sub en-block">Force indicators</div><div class="toc-sub vi-block">Dấu hiệu chỉ lực</div></div></a>
+  <a class="toc-item" href="#felicity"><div class="toc-num" style="background:#166534">1.4</div><div><div class="toc-label en-block">Felicity Conditions</div><div class="toc-label vi-block">Điều kiện thích hợp</div><div class="toc-sub en-block">5 conditions</div><div class="toc-sub vi-block">5 điều kiện</div></div></a>
+  <a class="toc-item" href="#perf"><div class="toc-num" style="background:#C2410C">1.5</div><div><div class="toc-label en-block">Performative Hypothesis</div><div class="toc-label vi-block">Giả thuyết ngữ vi</div><div class="toc-sub en-block">Austin (1962)</div><div class="toc-sub vi-block">Austin (1962)</div></div></a>
+  <a class="toc-item" href="#class"><div class="toc-num" style="background:#9B1C1C">1.6</div><div><div class="toc-label en-block">Classification</div><div class="toc-label vi-block">Phân loại</div><div class="toc-sub en-block">Searle's 5 types</div><div class="toc-sub vi-block">5 loại của Searle</div></div></a>
+  <a class="toc-item" href="#direct"><div class="toc-num" style="background:#1A3F7A">1.7</div><div><div class="toc-label en-block">Direct &amp; Indirect</div><div class="toc-label vi-block">Trực tiếp &amp; Gián tiếp</div><div class="toc-sub en-block">Form vs function</div><div class="toc-sub vi-block">Hình thức vs chức năng</div></div></a>
+  <a class="toc-item" href="#events"><div class="toc-num" style="background:#0F2044">2</div><div><div class="toc-label en-block">Speech Events</div><div class="toc-label vi-block">Sự kiện lời nói</div><div class="toc-sub en-block">Requesting event</div><div class="toc-sub vi-block">Sự kiện yêu cầu</div></div></a>
+  <a class="toc-item" href="#quiz"><div class="toc-num" style="background:#D4A017">✔</div><div><div class="toc-label">Quiz</div><div class="toc-sub en-block">Self-test</div><div class="toc-sub vi-block">Tự kiểm tra</div></div></a>
+</div>
+
+<!-- 1.1 DEFINITION -->
+<div class="section c-blue" id="acts">
+  <div class="section-header"><div class="sh-num">1.1</div><span class="en-only">Definition of Speech Acts</span><span class="vi-only">Định Nghĩa Hành Động Lời Nói</span></div>
+  <div class="section-body">
+    <div class="concept-full">
+      <div class="def-box blue" style="font-size:15px;font-weight:700;">
+        <span class="en-only">Speech acts are <strong>actions performed through utterances</strong> (Yule, 1996) — apologizing, complaining, complimenting, inviting, promising, requesting…</span>
+        <span class="vi-only">Hành động lời nói là <strong>những hành động được thực hiện thông qua phát ngôn</strong> (Yule, 1996) — xin lỗi, phàn nàn, khen, mời, hứa, yêu cầu…</span>
+      </div>
+      <div class="def-box gold">
+        <span class="en-only">💡 Key idea: <strong>communicative intention</strong>. Speakers expect hearers to recognize their intention, and hearers use the words + the circumstances to interpret it. Literal meaning alone is not enough.</span>
+        <span class="vi-only">💡 Ý chính: <strong>ý định giao tiếp</strong>. Người nói mong người nghe nhận ra ý định của mình; người nghe dựa vào lời nói + hoàn cảnh để diễn giải. Chỉ nghĩa đen là chưa đủ.</span>
+      </div>
+      <div class="cc-examples">
+        <div class="cc-ex-label"><span class="en-only">Examples</span><span class="vi-only">Ví dụ</span></div>
+        <div class="cc-ex-item"><div class="en">"You're fired." <span class="ex-arrow">→</span> terminates employment (only if the speaker is an employer with authority)</div><div class="vi vi-only">"Anh bị sa thải." → chấm dứt hợp đồng (chỉ khi người nói là người có thẩm quyền)</div></div>
+        <div class="cc-ex-item"><div class="en">"You're so delicious." <span class="ex-arrow">→</span> a compliment</div><div class="vi vi-only">Một lời khen</div></div>
+        <div class="cc-ex-item"><div class="en">"You're welcome." <span class="ex-arrow">→</span> acknowledging thanks</div><div class="vi vi-only">Đáp lại lời cảm ơn</div></div>
+        <div class="cc-ex-item"><div class="en">"You're crazy!" <span class="ex-arrow">→</span> expressing surprise</div><div class="vi vi-only">Thể hiện sự ngạc nhiên</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 1.2 THREE DIMENSIONS -->
+<div class="section c-teal" id="dim">
+  <div class="section-header"><div class="sh-num">1.2</div><span class="en-only">The Three Dimensions of Speech Acts</span><span class="vi-only">Ba Bình Diện Của Hành Động Lời Nói</span></div>
+  <div class="section-body">
+    <div class="concept-full">
+      <div class="def-box teal" style="font-weight:700;">
+        <span class="en-only">Example utterance: <strong>"I've just made some coffee."</strong> — a statement, an offer, or an explanation, depending on the situation.</span>
+        <span class="vi-only">Phát ngôn minh họa: <strong>"I've just made some coffee."</strong> (Tôi vừa pha cà phê) — có thể là câu trần thuật, lời mời hoặc lời giải thích tùy tình huống.</span>
+      </div>
+      <div class="compare-grid three">
+        <div class="compare-box cb-teal">
+          <div class="compare-box-h">1. Locutionary Act<br><span class="vi-only" style="font-weight:600;font-size:11px;">Hành động tạo lời</span></div>
+          <div class="compare-box-b">
+            <span class="en-only"><strong>What is literally said.</strong> Producing recognizable sounds, words and grammatical structures with linguistic meaning.</span>
+            <span class="vi-only"><strong>Điều được nói theo nghĩa đen.</strong> Tạo ra âm, từ và cấu trúc ngữ pháp có nghĩa.</span>
+            <div class="cc-ex-item" style="margin-top:6px"><div class="en">Says: "I've just made some coffee."</div></div>
+          </div>
+        </div>
+        <div class="compare-box cb-blue">
+          <div class="compare-box-h">2. Illocutionary Act<br><span class="vi-only" style="font-weight:600;font-size:11px;">Hành động tại lời</span></div>
+          <div class="compare-box-b">
+            <span class="en-only"><strong>The communicative function/force</strong> — what the speaker intends to accomplish by saying it.</span>
+            <span class="vi-only"><strong>Chức năng/lực giao tiếp</strong> — người nói định làm gì khi nói câu đó.</span>
+            <div class="cc-ex-item" style="margin-top:6px"><div class="en">Makes an offer of coffee.</div></div>
+          </div>
+        </div>
+        <div class="compare-box cb-orange">
+          <div class="compare-box-h">3. Perlocutionary Act<br><span class="vi-only" style="font-weight:600;font-size:11px;">Hành động xuyên lời</span></div>
+          <div class="compare-box-b">
+            <span class="en-only"><strong>The intended effect</strong> on the hearer's understanding, feelings or behavior.</span>
+            <span class="vi-only"><strong>Hiệu quả dự định</strong> lên nhận thức, cảm xúc hoặc hành vi của người nghe.</span>
+            <div class="cc-ex-item" style="margin-top:6px"><div class="en">Encourages the hearer to drink coffee.</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="def-box gold" style="margin-top:12px;">
+        <span class="en-only">⚠️ <strong>Illocutionary force</strong> decides what an utterance <em>counts as</em>. "I'll see you later." can be a <strong>prediction</strong>, a <strong>promise</strong> or a <strong>warning</strong>.</span>
+        <span class="vi-only">⚠️ <strong>Lực tại lời</strong> quyết định phát ngôn <em>được xem là</em> gì. "I'll see you later." có thể là <strong>dự đoán</strong>, <strong>lời hứa</strong> hoặc <strong>lời cảnh báo</strong>.</span>
+      </div>
+      <div class="tbl-wrap">
+      <table class="bi-table">
+        <thead><tr><th><span class="en-only">Dimension</span><span class="vi-only">Bình diện</span></th><th><span class="en-only">Main focus</span><span class="vi-only">Trọng tâm</span></th><th><span class="en-only">In the coffee example</span><span class="vi-only">Với ví dụ cà phê</span></th></tr></thead>
+        <tbody>
+          <tr><td><strong>Locutionary</strong></td><td><span class="en-only">Producing a meaningful expression</span><span class="vi-only">Tạo ra biểu thức có nghĩa</span></td><td><span class="en-only">Says "I've just made some coffee."</span><span class="vi-only">Nói câu "I've just made some coffee."</span></td></tr>
+          <tr><td><strong>Illocutionary</strong></td><td><span class="en-only">Communicative function</span><span class="vi-only">Chức năng giao tiếp</span></td><td><span class="en-only">Makes an offer</span><span class="vi-only">Đưa ra lời mời</span></td></tr>
+          <tr><td><strong>Perlocutionary</strong></td><td><span class="en-only">Intended effect on hearer</span><span class="vi-only">Hiệu quả lên người nghe</span></td><td><span class="en-only">Hearer is encouraged to drink</span><span class="vi-only">Người nghe được khuyến khích uống</span></td></tr>
+        </tbody>
+      </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 1.3 IFIDs -->
+<div class="section c-purple" id="ifid">
+  <div class="section-header"><div class="sh-num">1.3</div><span class="en-only">Illocutionary Force Indicating Devices (IFIDs)</span><span class="vi-only">Dấu Hiệu Chỉ Lực Tại Lời (IFIDs)</span></div>
+  <div class="section-body">
+    <div class="concept-full">
+      <div class="def-box purple" style="font-weight:700;">
+        <span class="en-only">IFIDs are <strong>linguistic or paralinguistic features</strong> that help identify the communicative force of an utterance.</span>
+        <span class="vi-only">IFIDs là <strong>các đặc điểm ngôn ngữ hoặc phi ngôn ngữ</strong> giúp nhận ra lực giao tiếp của phát ngôn.</span>
+      </div>
+      <div class="sub-title2"><span class="en-only">Most explicit IFID: performative verb (Vp)</span><span class="vi-only">IFID rõ nhất: động từ ngữ vi (Vp)</span></div>
+      <div class="def-box blue" style="font-family:var(--mono);font-size:14px;text-align:center;font-weight:700;">I + Vp + you + that + U</div>
+      <div class="cc-ex-item"><div class="en">"I <span class="ex-highlight">promise</span> you that I will return." · "I <span class="ex-highlight">warn</span> you that the road is dangerous."</div></div>
+      <div class="dialog">
+        <div class="line"><span class="who">Him:</span> Can I talk to Mary?</div>
+        <div class="line"><span class="who">Her:</span> No, she's not here.</div>
+        <div class="line"><span class="who">Him:</span> I'm <strong>asking</strong> you – can I talk to her?</div>
+        <div class="line"><span class="who">Her:</span> And I'm <strong>telling</strong> you – SHE'S NOT HERE!</div>
+      </div>
+      <div class="sub-title2"><span class="en-only">Other IFIDs</span><span class="vi-only">Các IFID khác</span></div>
+      <div class="subtype-grid">
+        <div class="subtype-box"><div class="subtype-box-h" style="background:#5B2D8E"><span class="en-only">Word order</span><span class="vi-only">Trật tự từ</span></div><div class="subtype-box-b"><span class="en-only">Declarative vs interrogative structure.</span><span class="vi-only">Cấu trúc trần thuật vs nghi vấn.</span></div></div>
+        <div class="subtype-box"><div class="subtype-box-h" style="background:#6B3FA0"><span class="en-only">Stress</span><span class="vi-only">Trọng âm</span></div><div class="subtype-box-b"><span class="en-only">Emphasizing words signals intended force.</span><span class="vi-only">Nhấn từ để chỉ ý định.</span></div></div>
+        <div class="subtype-box"><div class="subtype-box-h" style="background:#7C3AED"><span class="en-only">Intonation</span><span class="vi-only">Ngữ điệu</span></div><div class="subtype-box-b"><span class="en-only">Rising/falling pattern: statement vs question.</span><span class="vi-only">Lên/xuống giọng: câu kể vs câu hỏi.</span></div></div>
+        <div class="subtype-box"><div class="subtype-box-h" style="background:#8B5CF6"><span class="en-only">Voice quality</span><span class="vi-only">Chất giọng</span></div><div class="subtype-box-b"><span class="en-only">A lowered voice may signal a warning or threat.</span><span class="vi-only">Giọng trầm có thể báo hiệu cảnh báo/đe dọa.</span></div></div>
+      </div>
+      <div class="cc-examples">
+        <div class="cc-ex-item"><div class="en">"You're going!" – statement · "You're going?" – request for confirmation · "Are you going?" – question</div><div class="vi vi-only">Câu kể · Yêu cầu xác nhận · Câu hỏi</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 1.4 FELICITY -->
+<div class="section c-green" id="felicity">
+  <div class="section-header"><div class="sh-num">1.4</div><span class="en-only">Felicity Conditions</span><span class="vi-only">Điều Kiện Thích Hợp (Felicity Conditions)</span></div>
+  <div class="section-body">
+    <div class="concept-full">
+      <div class="def-box green" style="font-weight:700;">
+        <span class="en-only">Felicity conditions are the <strong>expected or appropriate circumstances</strong> for a speech act to be recognized and performed as intended.</span>
+        <span class="vi-only">Điều kiện thích hợp là <strong>những hoàn cảnh phù hợp</strong> để một hành động lời nói được nhận diện và thực hiện đúng ý định.</span>
+      </div>
+      <div class="cc-ex-item"><div class="en">"I sentence you to six months in prison." → valid only if said by an <strong>authorized judge</strong> in a <strong>courtroom</strong>.</div><div class="vi vi-only">Chỉ có hiệu lực khi do <strong>thẩm phán có thẩm quyền</strong> nói trong <strong>phiên tòa</strong>.</div></div>
+
+      <div class="steps">
+        <div class="step"><div class="step-n">a</div><div><strong>General</strong> <span class="vi-only">(Chung)</span> — <span class="en-only">Participants understand the language and take part genuinely (not pretending or talking nonsense).</span><span class="vi-only">Người nói/nghe hiểu ngôn ngữ và tham gia nghiêm túc (không giả vờ, không nói vô nghĩa).</span></div></div>
+        <div class="step"><div class="step-n">b</div><div><strong>Content</strong> <span class="vi-only">(Nội dung)</span> — <span class="en-only">Nature of the utterance's content. Promise &amp; warning: future event; promise also needs a <em>future action by the speaker</em>.</span><span class="vi-only">Bản chất nội dung. Hứa &amp; cảnh báo: sự kiện tương lai; lời hứa còn cần <em>hành động tương lai của người nói</em>.</span></div></div>
+        <div class="step"><div class="step-n">c</div><div><strong>Preparatory</strong> <span class="vi-only">(Chuẩn bị)</span> — <span class="en-only">Circumstances that must exist beforehand (see table below).</span><span class="vi-only">Hoàn cảnh phải có từ trước (xem bảng dưới).</span></div></div>
+        <div class="step"><div class="step-n">d</div><div><strong>Sincerity</strong> <span class="vi-only">(Chân thành)</span> — <span class="en-only">Speaker's genuine intention/belief. Promise: really intends to do it. Warning: really believes the event is not beneficial.</span><span class="vi-only">Ý định/niềm tin thật của người nói. Hứa: thật sự định làm. Cảnh báo: thật sự tin sự kiện có hại.</span></div></div>
+        <div class="step"><div class="step-n">e</div><div><strong>Essential</strong> <span class="vi-only">(Cốt yếu)</span> — <span class="en-only">What the utterance <em>counts as</em>. Promise: creates an obligation. Warning: changes speaker from not informing to informing.</span><span class="vi-only">Phát ngôn <em>được tính là</em> gì. Hứa: tạo nghĩa vụ. Cảnh báo: từ chưa báo → đã báo cho người nghe.</span></div></div>
+      </div>
+
+      <div class="sub-title2"><span class="en-only">Preparatory conditions: Promise vs Warning (Yule, 1996)</span><span class="vi-only">Điều kiện chuẩn bị: Lời hứa vs Cảnh báo (Yule, 1996)</span></div>
+      <div class="compare-grid">
+        <div class="compare-box cb-green"><div class="compare-box-h"><span class="en-only">Promise</span><span class="vi-only">Lời hứa</span></div><div class="compare-box-b">
+          <span class="en-only">1. The future event will not happen by itself.<br>2. The event will have a beneficial effect.</span>
+          <span class="vi-only">1. Sự kiện sẽ không tự xảy ra.<br>2. Sự kiện có lợi.</span></div></div>
+        <div class="compare-box cb-red"><div class="compare-box-h"><span class="en-only">Warning</span><span class="vi-only">Cảnh báo</span></div><div class="compare-box-b">
+          <span class="en-only">1. Not clear the hearer already knows it will occur.<br>2. Speaker believes it will occur.<br>3. The event will not be beneficial.</span>
+          <span class="vi-only">1. Chưa rõ người nghe đã biết sự kiện.<br>2. Người nói tin nó sẽ xảy ra.<br>3. Sự kiện không có lợi.</span></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 1.5 PERFORMATIVE HYPOTHESIS -->
+<div class="section c-orange" id="perf">
+  <div class="section-header"><div class="sh-num">1.5</div><span class="en-only">The Performative Hypothesis</span><span class="vi-only">Giả Thuyết Ngữ Vi (Performative Hypothesis)</span></div>
+  <div class="section-body">
+    <div class="concept-full">
+      <div class="def-box orange" style="font-weight:700;">
+        <span class="en-only">Associated with <strong>J. L. Austin, <em>How to Do Things with Words</em> (1962)</strong>: underneath every utterance (U) there may be a clause with a performative verb (Vp) that makes the force explicit.</span>
+        <span class="vi-only">Gắn với <strong>J. L. Austin, <em>How to Do Things with Words</em> (1962)</strong>: bên dưới mọi phát ngôn (U) có thể có một mệnh đề chứa động từ ngữ vi (Vp) làm rõ lực tại lời.</span>
+      </div>
+      <div class="def-box blue" style="font-family:var(--mono);font-size:14px;text-align:center;font-weight:700;">I (hereby) + Vp + you (that) + U</div>
+      <div class="tbl-wrap"><table class="bi-table">
+        <thead><tr><th><span class="en-only">Element</span><span class="vi-only">Thành phần</span></th><th><span class="en-only">Function</span><span class="vi-only">Chức năng</span></th></tr></thead>
+        <tbody>
+          <tr><td><strong>I</strong></td><td><span class="en-only">Subject: first-person singular (the speaker)</span><span class="vi-only">Chủ ngữ ngôi thứ nhất số ít (người nói)</span></td></tr>
+          <tr><td><strong>hereby</strong></td><td><span class="en-only">Adverb: the utterance itself performs the action</span><span class="vi-only">Trạng từ: chính phát ngôn thực hiện hành động</span></td></tr>
+          <tr><td><strong>Vp</strong></td><td><span class="en-only">Performative verb, present tense, naming the speech act</span><span class="vi-only">Động từ ngữ vi, thì hiện tại, gọi tên hành động</span></td></tr>
+          <tr><td><strong>you</strong></td><td><span class="en-only">Second-person indirect object (addressee)</span><span class="vi-only">Tân ngữ gián tiếp ngôi thứ hai (người nghe)</span></td></tr>
+          <tr><td><strong>U</strong></td><td><span class="en-only">Content of the utterance</span><span class="vi-only">Nội dung phát ngôn</span></td></tr>
+        </tbody>
+      </table></div>
+
+      <div class="compare-grid" style="margin-top:14px">
+        <div class="compare-box cb-orange"><div class="compare-box-h"><span class="en-only">Explicit performatives</span><span class="vi-only">Ngữ vi tường minh</span></div><div class="compare-box-b">
+          <span class="en-only">Names the act with a performative verb.</span><span class="vi-only">Gọi tên hành động bằng động từ ngữ vi.</span><br>
+          <em>"I hereby <b>order</b> you to clean up this mess." · "I <b>promise</b> I will call you tomorrow." · "I <b>apologize</b> for being late."</em></div></div>
+        <div class="compare-box cb-gold"><div class="compare-box-h"><span class="en-only">Implicit (primary) performatives</span><span class="vi-only">Ngữ vi ẩn / sơ cấp</span></div><div class="compare-box-b">
+          <span class="en-only">No performative verb; force inferred from context.</span><span class="vi-only">Không có động từ ngữ vi; suy ra từ ngữ cảnh.</span><br>
+          <em>"Clean up this mess!" · "I'll call you tomorrow." · "Sorry I'm late."</em></div></div>
+      </div>
+
+      <div class="sub-title2" style="color:var(--green)">✅ <span class="en-only">Advantages</span><span class="vi-only">Ưu điểm</span></div>
+      <div class="steps">
+        <div class="step"><div class="step-n">1</div><div><span class="en-only"><strong>Clarifies structure</strong>: shows speaker, addressee, action, content.</span><span class="vi-only"><strong>Làm rõ cấu trúc</strong>: người nói, người nghe, hành động, nội dung.</span></div></div>
+        <div class="step"><div class="step-n">2</div><div><span class="en-only"><strong>Explains reflexive pronouns</strong>: "The work was done by Elaine and <em>myself</em>" ← "I hereby tell you that…"; "Do it <em>yourself</em>!" ← "I order <em>you</em> that you do it yourself."</span><span class="vi-only"><strong>Giải thích đại từ phản thân</strong>: "myself" có tiền ngữ "I", "yourself" có tiền ngữ "you" trong mệnh đề ngữ vi ẩn.</span></div></div>
+        <div class="step"><div class="step-n">3</div><div><span class="en-only"><strong>Explains adverbs/clauses</strong>: "Honestly, he's a scoundrel" = "I honestly tell you…"; "What time is it, because I may be late?" – the because-clause gives the reason for <em>asking</em>.</span><span class="vi-only"><strong>Giải thích trạng từ/mệnh đề</strong>: "Honestly" bổ nghĩa cho hành động <em>nói</em>; mệnh đề "because…" nêu lý do của việc <em>hỏi</em>.</span></div></div>
+      </div>
+      <div class="sub-title2" style="color:var(--red)">⚠️ <span class="en-only">Limitations</span><span class="vi-only">Hạn chế</span></div>
+      <div class="steps">
+        <div class="step"><div class="step-n">1</div><div><span class="en-only">Explicit ≠ implicit: "I hereby order you…" is usually more forceful than "Clean up this mess!"</span><span class="vi-only">Tường minh ≠ ẩn: "I hereby order you…" thường mạnh hơn "Clean up this mess!"</span></div></div>
+        <div class="step"><div class="step-n">2</div><div><span class="en-only">Hard to find the right verb: "You're dumber than a rock" is an insult, but "?I hereby insult you that…" sounds odd.</span><span class="vi-only">Khó tìm động từ phù hợp: "?I hereby insult you that…" nghe không tự nhiên.</span></div></div>
+        <div class="step"><div class="step-n">3</div><div><span class="en-only">No complete list of performative verbs in a language → need a general classification (Searle).</span><span class="vi-only">Không thể liệt kê đầy đủ động từ ngữ vi → cần hệ thống phân loại chung (Searle).</span></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 1.6 CLASSIFICATION -->
+<div class="section c-red" id="class">
+  <div class="section-header"><div class="sh-num">1.6</div><span class="en-only">Speech Act Classification (Searle)</span><span class="vi-only">Phân Loại Hành Động Lời Nói (Searle)</span></div>
+  <div class="section-body">
+    <div class="concept-full">
+      <div class="def-box red" style="font-weight:700;">
+        <span class="en-only">Searle (1969, 1976): five categories, distinguished by <strong>function</strong> and <strong>direction of fit</strong> between words and world.</span>
+        <span class="vi-only">Searle (1969, 1976): năm loại, phân biệt theo <strong>chức năng</strong> và <strong>hướng khớp</strong> giữa lời nói và thế giới.</span>
+      </div>
+    </div>
+    <div class="concepts-grid">
+      <div class="concept-card">
+        <div class="cc-num-row"><div class="cc-num" style="background:#9B1C1C">1</div><div><div class="cc-title">Declarations</div><div class="cc-subtitle vi-only">Tuyên bố</div></div></div>
+        <div class="cc-def"><span class="en-only">Change the world through the act of speaking; need institutional role/authority. <strong>Words change the world.</strong> (S causes X)</span><span class="vi-only">Thay đổi thế giới bằng chính lời nói; cần vai trò/thẩm quyền thể chế. <strong>Lời nói thay đổi thế giới.</strong> (S causes X)</span></div>
+        <div class="cc-examples"><div class="cc-ex-item"><div class="en">Priest: "I now pronounce you husband and wife."</div></div><div class="cc-ex-item"><div class="en">Referee: "You're out!"</div></div><div class="cc-ex-item"><div class="en">Jury foreman: "We find the defendant guilty."</div></div></div>
+      </div>
+      <div class="concept-card">
+        <div class="cc-num-row"><div class="cc-num" style="background:#1A3F7A">2</div><div><div class="cc-title">Representatives</div><div class="cc-subtitle vi-only">Biểu hiện / Khẳng định</div></div></div>
+        <div class="cc-def"><span class="en-only">State what the speaker believes to be the case. Can be true/false. <strong>Words fit the world (of belief).</strong> (S believes X)</span><span class="vi-only">Nêu điều người nói tin là đúng/sai. Có thể đánh giá đúng–sai. <strong>Lời nói khớp với thế giới (niềm tin).</strong> (S believes X)</span></div>
+        <div class="cc-examples"><div class="cc-ex-item"><div class="en">"The earth is flat." (still a representative, though false)</div></div><div class="cc-ex-item"><div class="en">"Chomsky didn't write about peanuts."</div></div><div class="cc-ex-item"><div class="en">"It was a warm sunny day."</div></div></div>
+      </div>
+      <div class="concept-card">
+        <div class="cc-num-row"><div class="cc-num" style="background:#D4A017">3</div><div><div class="cc-title">Expressives</div><div class="cc-subtitle vi-only">Biểu cảm</div></div></div>
+        <div class="cc-def"><span class="en-only">Express psychological states: pleasure, pain, likes, dislikes, joy, sorrow. <strong>Words fit the world of feeling.</strong> (S feels X)</span><span class="vi-only">Bày tỏ trạng thái tâm lý: vui, đau, thích, ghét, buồn. <strong>Lời nói khớp với thế giới cảm xúc.</strong> (S feels X)</span></div>
+        <div class="cc-examples"><div class="cc-ex-item"><div class="en">"I'm really sorry!" · "Congratulations!" · "Oh, yes, great!" · "Mmmm!"</div></div></div>
+      </div>
+      <div class="concept-card">
+        <div class="cc-num-row"><div class="cc-num" style="background:#0D7377">4</div><div><div class="cc-title">Directives</div><div class="cc-subtitle vi-only">Điều khiển / Chỉ thị</div></div></div>
+        <div class="cc-def"><span class="en-only">Get the hearer to do something: commands, orders, requests, suggestions (positive/negative; vary in strength). <strong>Speaker makes the world fit the words through the hearer.</strong> (S wants X)</span><span class="vi-only">Khiến người nghe làm gì đó: mệnh lệnh, yêu cầu, đề nghị (khẳng định/phủ định; mạnh yếu khác nhau). <strong>Người nói làm thế giới khớp với lời nói thông qua người nghe.</strong> (S wants X)</span></div>
+        <div class="cc-examples"><div class="cc-ex-item"><div class="en">"Gimme a cup of coffee. Make it black."</div></div><div class="cc-ex-item"><div class="en">"Could you lend me a pen, please?"</div></div><div class="cc-ex-item"><div class="en">"Don't touch that."</div></div></div>
+      </div>
+      <div class="concept-card">
+        <div class="cc-num-row"><div class="cc-num" style="background:#166534">5</div><div><div class="cc-title">Commissives</div><div class="cc-subtitle vi-only">Cam kết</div></div></div>
+        <div class="cc-def"><span class="en-only">Commit the speaker to future action: promises, threats, refusals, pledges (alone or as a group member). <strong>Speaker makes the world fit the words through own actions.</strong> (S intends X)</span><span class="vi-only">Ràng buộc người nói với hành động tương lai: hứa, đe dọa, từ chối, cam kết (cá nhân hoặc nhóm). <strong>Người nói làm thế giới khớp với lời nói bằng hành động của mình.</strong> (S intends X)</span></div>
+        <div class="cc-examples"><div class="cc-ex-item"><div class="en">"I'll be back."</div></div><div class="cc-ex-item"><div class="en">"I'm going to get it right next time."</div></div><div class="cc-ex-item"><div class="en">"We will not do that."</div></div></div>
+      </div>
+      <div class="concept-card" style="background:var(--gold-lt)">
+        <div class="cc-title">💡 <span class="en-only">Memory trick</span><span class="vi-only">Mẹo nhớ</span></div>
+        <div class="cc-def" style="margin-top:8px">
+          <span class="en-only"><strong>S causes</strong> (Decl) · <strong>S believes</strong> (Rep) · <strong>S feels</strong> (Exp) · <strong>S wants</strong> (Dir) · <strong>S intends</strong> (Com)</span>
+          <span class="vi-only"><strong>S causes</strong> (Tuyên bố) · <strong>S believes</strong> (Biểu hiện) · <strong>S feels</strong> (Biểu cảm) · <strong>S wants</strong> (Điều khiển) · <strong>S intends</strong> (Cam kết)</span>
+        </div>
+        <div class="cc-def"><span class="en-only">Classification depends on <strong>illocutionary force</strong>, not just form: "I'll see you later" = prediction / promise / warning.</span><span class="vi-only">Phân loại dựa vào <strong>lực tại lời</strong>, không chỉ hình thức: "I'll see you later" = dự đoán / hứa / cảnh báo.</span></div>
+      </div>
+    </div>
+    <div class="concept-full" style="border-top:1px solid #F3F4F6">
+      <div class="tbl-wrap"><table class="bi-table">
+        <thead><tr><th><span class="en-only">Type</span><span class="vi-only">Loại</span></th><th><span class="en-only">Main function</span><span class="vi-only">Chức năng</span></th><th><span class="en-only">Direction of fit</span><span class="vi-only">Hướng khớp</span></th><th><span class="en-only">Key</span><span class="vi-only">Khóa</span></th></tr></thead>
+        <tbody>
+          <tr><td><strong>Declarations</strong></td><td><span class="en-only">Change the world</span><span class="vi-only">Thay đổi thế giới</span></td><td><span class="en-only">Words change the world</span><span class="vi-only">Lời nói thay đổi thế giới</span></td><td>S causes X</td></tr>
+          <tr><td><strong>Representatives</strong></td><td><span class="en-only">State beliefs</span><span class="vi-only">Nêu niềm tin</span></td><td><span class="en-only">Words fit the world</span><span class="vi-only">Lời nói khớp thế giới</span></td><td>S believes X</td></tr>
+          <tr><td><strong>Expressives</strong></td><td><span class="en-only">Express feelings</span><span class="vi-only">Bày tỏ cảm xúc</span></td><td><span class="en-only">Words fit the world of feeling</span><span class="vi-only">Khớp thế giới cảm xúc</span></td><td>S feels X</td></tr>
+          <tr><td><strong>Directives</strong></td><td><span class="en-only">Get hearer to act</span><span class="vi-only">Khiến người nghe hành động</span></td><td><span class="en-only">World fits words via hearer</span><span class="vi-only">Thế giới khớp lời qua người nghe</span></td><td>S wants X</td></tr>
+          <tr><td><strong>Commissives</strong></td><td><span class="en-only">Commit speaker</span><span class="vi-only">Ràng buộc người nói</span></td><td><span class="en-only">World fits words via speaker</span><span class="vi-only">Thế giới khớp lời qua người nói</span></td><td>S intends X</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </div>
+</div>
+
+<!-- 1.7 DIRECT / INDIRECT -->
+<div class="section c-blue" id="direct">
+  <div class="section-header"><div class="sh-num">1.7</div><span class="en-only">Direct and Indirect Speech Acts</span><span class="vi-only">Hành Động Lời Nói Trực Tiếp &amp; Gián Tiếp</span></div>
+  <div class="section-body">
+    <div class="concept-full">
+      <div class="tbl-wrap"><table class="bi-table">
+        <thead><tr><th><span class="en-only">Structure</span><span class="vi-only">Cấu trúc</span></th><th><span class="en-only">Typical function</span><span class="vi-only">Chức năng điển hình</span></th><th><span class="en-only">Example</span><span class="vi-only">Ví dụ</span></th></tr></thead>
+        <tbody>
+          <tr><td><strong>Declarative</strong></td><td><span class="en-only">Statement</span><span class="vi-only">Câu kể (tuyên bố)</span></td><td><em>You wear a seat belt.</em></td></tr>
+          <tr><td><strong>Interrogative</strong></td><td><span class="en-only">Question</span><span class="vi-only">Câu hỏi</span></td><td><em>Do you wear a seat belt?</em></td></tr>
+          <tr><td><strong>Imperative</strong></td><td><span class="en-only">Command / request</span><span class="vi-only">Mệnh lệnh / yêu cầu</span></td><td><em>Wear a seat belt!</em></td></tr>
+        </tbody>
+      </table></div>
+      <div class="compare-grid">
+        <div class="compare-box cb-green"><div class="compare-box-h"><span class="en-only">Direct speech act</span><span class="vi-only">Trực tiếp</span></div><div class="compare-box-b"><span class="en-only">Structure <strong>matches</strong> function (e.g. interrogative used to ask a question).</span><span class="vi-only">Cấu trúc <strong>khớp</strong> chức năng (vd: câu nghi vấn dùng để hỏi).</span></div></div>
+        <div class="compare-box cb-orange"><div class="compare-box-h"><span class="en-only">Indirect speech act</span><span class="vi-only">Gián tiếp</span></div><div class="compare-box-b"><span class="en-only">Structure <strong>does not match</strong> function (e.g. declarative used as a request).</span><span class="vi-only">Cấu trúc <strong>không khớp</strong> chức năng (vd: câu kể dùng như lời yêu cầu).</span></div></div>
+      </div>
+      <div class="cc-examples" style="margin-top:12px">
+        <div class="cc-ex-label">"It's cold outside."</div>
+        <div class="cc-ex-item"><div class="en">Direct: "I hereby tell you about the weather."</div></div>
+        <div class="cc-ex-item"><div class="en">Indirect: "I hereby request of you that you close the door."</div></div>
+      </div>
+      <div class="sub-title2"><span class="en-only">Different structures, same function — "move away from the TV"</span><span class="vi-only">Khác cấu trúc, cùng chức năng — "tránh ra khỏi TV"</span></div>
+      <div class="cc-ex-item"><div class="en">1. "Move out of the way!" <em>(imperative, direct)</em><br>2. "Do you have to stand in front of the TV?" <em>(interrogative, indirect)</em><br>3. "You're standing in front of the TV." <em>(declarative, indirect)</em><br>4. "You'd make a better door than a window." <em>(declarative, indirect)</em></div></div>
+      <div class="sub-title2"><span class="en-only">Interrogative requests</span><span class="vi-only">Yêu cầu dạng câu hỏi</span></div>
+      <div class="def-box blue">
+        <span class="en-only"><strong>Can/Could you…?</strong> → hearer's <em>ability</em>. <strong>Will/Would you…?</strong> → hearer's <em>willingness / future action</em>. Examples: "Could you pass the salt?" · "Will you hold this for a second?"</span>
+        <span class="vi-only"><strong>Can/Could you…?</strong> → <em>khả năng</em> của người nghe. <strong>Will/Would you…?</strong> → <em>sự sẵn lòng / hành động tương lai</em>. Ví dụ: "Could you pass the salt?" · "Will you hold this for a second?"</span>
+      </div>
+      <div class="def-box gold">
+        <span class="en-only">🎩 <strong>Indirectness ≈ politeness</strong>: "Close the door." (direct) vs "Could you close the door, please?" (indirect, more polite, less pressure).</span>
+        <span class="vi-only">🎩 <strong>Gián tiếp ≈ lịch sự</strong>: "Close the door." (trực tiếp) vs "Could you close the door, please?" (gián tiếp, lịch sự hơn, ít áp lực hơn).</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 2 SPEECH EVENTS -->
+<div class="section c-navy" id="events">
+  <div class="section-header"><div class="sh-num">2</div><span class="en-only">Speech Events</span><span class="vi-only">Sự Kiện Lời Nói (Speech Events)</span></div>
+  <div class="section-body">
+    <div class="concept-full">
+      <div class="def-box blue" style="font-weight:700;">
+        <span class="en-only">A speech event is an <strong>activity in which participants interact through language in a conventional way to achieve a particular outcome</strong>. It is broader than a single speech act.</span>
+        <span class="vi-only">Sự kiện lời nói là <strong>hoạt động trong đó các bên tương tác bằng ngôn ngữ theo quy ước để đạt một kết quả nhất định</strong>. Rộng hơn một hành động lời nói đơn lẻ.</span>
+      </div>
+      <div class="sub-title2"><span class="en-only">Same utterance, different events: "This tea is really cold!"</span><span class="vi-only">Cùng một câu, khác sự kiện: "This tea is really cold!"</span></div>
+      <div class="compare-grid">
+        <div class="compare-box cb-red"><div class="compare-box-h"><span class="en-only">Cold winter day → Complaint</span><span class="vi-only">Ngày đông lạnh → Phàn nàn</span></div><div class="compare-box-b"><span class="en-only">Expected a hot, fresh cup — it's cold.</span><span class="vi-only">Mong ly trà nóng — nhưng nó lạnh.</span></div></div>
+        <div class="compare-box cb-blue"><div class="compare-box-h"><span class="en-only">Hot summer day → Praise</span><span class="vi-only">Ngày hè nóng → Khen</span></div><div class="compare-box-b"><span class="en-only">Given iced tea — refreshing and pleasant.</span><span class="vi-only">Được cho trà đá — mát và dễ chịu.</span></div></div>
+      </div>
+
+      <div class="sub-title2"><span class="en-only">A speech event may include…</span><span class="vi-only">Một sự kiện lời nói có thể gồm…</span></div>
+      <div class="steps">
+        <div class="step"><div class="step-n">1</div><div><span class="en-only">An initial utterance (introduce topic / attract attention)</span><span class="vi-only">Phát ngôn mở đầu (giới thiệu chủ đề / thu hút chú ý)</span></div></div>
+        <div class="step"><div class="step-n">2</div><div><span class="en-only">Preliminary exchanges preparing the main action</span><span class="vi-only">Trao đổi chuẩn bị cho hành động chính</span></div></div>
+        <div class="step"><div class="step-n">3</div><div><span class="en-only">A central speech act (main purpose)</span><span class="vi-only">Hành động lời nói trung tâm (mục đích chính)</span></div></div>
+        <div class="step"><div class="step-n">4</div><div><span class="en-only">Responses (accept, reject, react)</span><span class="vi-only">Phản hồi (chấp nhận, từ chối, phản ứng)</span></div></div>
+        <div class="step"><div class="step-n">5</div><div><span class="en-only">Additional utterances that clarify or develop</span><span class="vi-only">Phát ngôn bổ sung làm rõ / phát triển</span></div></div>
+      </div>
+      <div class="dialog">
+        <div class="line"><span class="who">Customer:</span> Excuse me. <span class="note">attention-getter</span></div>
+        <div class="line"><span class="who">Customer:</span> This soup is cold. <span class="note">central act: complaint</span></div>
+        <div class="line"><span class="who">Staff:</span> I'm very sorry about that. <span class="note">apology</span></div>
+        <div class="line"><span class="who">Staff:</span> Would you like me to replace it? <span class="note">offer</span></div>
+        <div class="line"><span class="who">Customer:</span> Yes, please. Thank you. <span class="note">response</span></div>
+      </div>
+      <div class="cc-ex-item"><div class="en"><strong>Other events:</strong> job interviews · invitations · apology events · complaining events</div><div class="vi vi-only"><strong>Các sự kiện khác:</strong> phỏng vấn xin việc · lời mời · sự kiện xin lỗi · sự kiện phàn nàn</div></div>
+    </div>
+
+    <div class="concept-full">
+      <div class="sub-title" style="color:var(--navy)"><span class="en-only">Indirect requests: preparatory &amp; content conditions</span><span class="vi-only">Yêu cầu gián tiếp: điều kiện chuẩn bị &amp; nội dung</span></div>
+      <div class="tbl-wrap"><table class="bi-table">
+        <thead><tr><th><span class="en-only">Condition</span><span class="vi-only">Điều kiện</span></th><th><span class="en-only">Underlying question</span><span class="vi-only">Câu hỏi ngầm</span></th><th><span class="en-only">Example</span><span class="vi-only">Ví dụ</span></th></tr></thead>
+        <tbody>
+          <tr><td><strong>Preparatory</strong></td><td><span class="en-only">Is the hearer able to do it?</span><span class="vi-only">Người nghe có khả năng làm không?</span></td><td><em>"Can you do X?"</em></td></tr>
+          <tr><td><strong>Content</strong></td><td><span class="en-only">Will the hearer do it in the future?</span><span class="vi-only">Người nghe sẽ làm trong tương lai không?</span></td><td><em>"Will you do X?"</em></td></tr>
+        </tbody>
+      </table></div>
+      <div class="def-box gold" style="margin-top:10px">
+        <span class="en-only">Asking about these conditions is not technically a direct request, but the hearer can respond as if one were made. This reduces <strong>imposition</strong> and lets the hearer decline gracefully.</span>
+        <span class="vi-only">Hỏi về các điều kiện này về mặt kỹ thuật chưa phải yêu cầu trực tiếp, nhưng người nghe có thể đáp như thể đã được yêu cầu. Cách này giảm <strong>áp đặt</strong> và cho người nghe cơ hội từ chối khéo.</span>
+      </div>
+    </div>
+
+    <div class="concept-full">
+      <div class="sub-title" style="color:var(--navy)"><span class="en-only">Case study: a requesting speech event</span><span class="vi-only">Phân tích: sự kiện lời nói yêu cầu</span></div>
+      <div class="dialog">
+        <div class="line"><span class="who">Him:</span> Oh, Mary, I'm glad you're here. <span class="note">establish contact</span></div>
+        <div class="line"><span class="who">Her:</span> What's up?</div>
+        <div class="line"><span class="who">Him:</span> I can't get my computer to work. <span class="note">introduce problem</span></div>
+        <div class="line"><span class="who">Her:</span> Is it broken?</div>
+        <div class="line"><span class="who">Him:</span> I don't think so.</div>
+        <div class="line"><span class="who">Her:</span> What's it doing? <span class="note">gather info</span></div>
+        <div class="line"><span class="who">Him:</span> I don't know. I'm useless with computers.</div>
+        <div class="line"><span class="who">Her:</span> What kind is it?</div>
+        <div class="line"><span class="who">Him:</span> It's a Mac. Do you use them?</div>
+        <div class="line"><span class="who">Her:</span> Yeah.</div>
+        <div class="line"><span class="who">Him:</span> Do you have a minute? <span class="note">PRE-REQUEST</span></div>
+        <div class="line"><span class="who">Her:</span> Sure. <span class="note">willing to help</span></div>
+        <div class="line"><span class="who">Him:</span> Oh, great.</div>
+      </div>
+      <div class="def-box purple"><span class="en-only">The man <strong>never says "Please fix my computer"</strong>, yet the whole interaction is a requesting event.</span><span class="vi-only">Người đàn ông <strong>không bao giờ nói "Làm ơn sửa máy tính giúp tôi"</strong>, nhưng cả cuộc hội thoại vẫn là một sự kiện yêu cầu.</span></div>
+      <div class="steps">
+        <div class="step"><div class="step-n">1</div><div><span class="en-only">Establishes contact → introduces the computer problem.</span><span class="vi-only">Thiết lập tiếp xúc → nêu vấn đề máy tính.</span></div></div>
+        <div class="step"><div class="step-n">2</div><div><span class="en-only">Woman asks questions to understand the situation.</span><span class="vi-only">Cô ấy hỏi để hiểu tình huống.</span></div></div>
+        <div class="step"><div class="step-n">3</div><div><span class="en-only">"Do you have a minute?" = <strong>pre-request</strong>, checks availability.</span><span class="vi-only">"Do you have a minute?" = <strong>tiền yêu cầu</strong>, kiểm tra thời gian rảnh.</span></div></div>
+        <div class="step"><div class="step-n">4</div><div><span class="en-only">"Sure" = availability <strong>and</strong> willingness to help.</span><span class="vi-only">"Sure" = có thời gian <strong>và</strong> sẵn lòng giúp.</span></div></div>
+      </div>
+      <div class="sub-title2"><span class="en-only">Significance</span><span class="vi-only">Ý nghĩa</span></div>
+      <div class="compare-grid">
+        <div class="compare-box cb-teal"><div class="compare-box-h">①</div><div class="compare-box-b"><span class="en-only">A speech event need not contain an <strong>explicit central speech act</strong>.</span><span class="vi-only">Sự kiện lời nói không nhất thiết có <strong>hành động trung tâm tường minh</strong>.</span></div></div>
+        <div class="compare-box cb-blue"><div class="compare-box-h">②</div><div class="compare-box-b"><span class="en-only"><strong>Preliminary utterances</strong> prepare the request gradually.</span><span class="vi-only"><strong>Phát ngôn mở đường</strong> giúp tiếp cận yêu cầu từ từ.</span></div></div>
+        <div class="compare-box cb-purple"><div class="compare-box-h">③</div><div class="compare-box-b"><span class="en-only">The hearer's response must be read <strong>in context</strong>.</span><span class="vi-only">Phản hồi của người nghe phải hiểu <strong>trong ngữ cảnh</strong>.</span></div></div>
+        <div class="compare-box cb-orange"><div class="compare-box-h">④</div><div class="compare-box-b"><span class="en-only">Meaning <strong>extends beyond</strong> what is explicitly said.</span><span class="vi-only">Nghĩa <strong>vượt ra ngoài</strong> điều được nói rõ.</span></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- QUIZ -->
+<div class="section c-green" id="quiz">
+  <div class="section-header"><div class="sh-num">✔</div><span class="en-only">Self-Test Quiz</span><span class="vi-only">Câu Hỏi Tự Kiểm Tra</span></div>
+  <div class="section-body">
+    <div id="quizBox"></div>
+    <div class="quiz-bar"><div class="quiz-score" id="quizScore"></div><button class="quiz-reset" onclick="buildQuiz()">🔄 <span class="en-only">Restart</span><span class="vi-only">Làm lại</span></button></div>
+  </div>
+</div>
+
+<!-- SUMMARY -->
+<div class="section" style="margin-bottom:16px;">
+  <div class="section-header" style="background:linear-gradient(135deg,#0F2044,#2255A4);border-radius:var(--r);">
+    <div class="sh-num">📋</div><span class="en-only">Summary</span><span class="vi-only">Tóm Tắt</span>
+  </div>
+  <div class="section-body" style="border-color:#2255A4;">
+    <div class="summary-grid">
+      <div class="sum-item"><div class="sum-icon">🗣️</div><div class="sum-title"><span class="en-only">Speech Acts</span><span class="vi-only">Hành động lời nói</span></div><div class="sum-text"><span class="en-only">Actions performed through utterances.</span><span class="vi-only">Hành động thực hiện qua phát ngôn.</span></div></div>
+      <div class="sum-item"><div class="sum-icon">🔺</div><div class="sum-title"><span class="en-only">3 Dimensions</span><span class="vi-only">3 Bình diện</span></div><div class="sum-text"><span class="en-only">Locutionary · Illocutionary · Perlocutionary.</span><span class="vi-only">Tạo lời · Tại lời · Xuyên lời.</span></div></div>
+      <div class="sum-item"><div class="sum-icon">🧭</div><div class="sum-title">IFIDs</div><div class="sum-text"><span class="en-only">Vp, word order, stress, intonation, voice.</span><span class="vi-only">Vp, trật tự từ, trọng âm, ngữ điệu, giọng.</span></div></div>
+      <div class="sum-item"><div class="sum-icon">✅</div><div class="sum-title"><span class="en-only">Felicity</span><span class="vi-only">Điều kiện</span></div><div class="sum-text"><span class="en-only">General, Content, Preparatory, Sincerity, Essential.</span><span class="vi-only">Chung, Nội dung, Chuẩn bị, Chân thành, Cốt yếu.</span></div></div>
+      <div class="sum-item"><div class="sum-icon">📜</div><div class="sum-title"><span class="en-only">Performative</span><span class="vi-only">Ngữ vi</span></div><div class="sum-text"><span class="en-only">I hereby + Vp + you + U; explicit vs implicit.</span><span class="vi-only">I hereby + Vp + you + U; tường minh vs ẩn.</span></div></div>
+      <div class="sum-item"><div class="sum-icon">🗂️</div><div class="sum-title"><span class="en-only">5 Types</span><span class="vi-only">5 Loại</span></div><div class="sum-text"><span class="en-only">Declarations, Representatives, Expressives, Directives, Commissives.</span><span class="vi-only">Tuyên bố, Biểu hiện, Biểu cảm, Điều khiển, Cam kết.</span></div></div>
+      <div class="sum-item"><div class="sum-icon">↪️</div><div class="sum-title"><span class="en-only">Direct/Indirect</span><span class="vi-only">Trực/Gián tiếp</span></div><div class="sum-text"><span class="en-only">Form ≠ function; indirect = polite.</span><span class="vi-only">Hình thức ≠ chức năng; gián tiếp = lịch sự.</span></div></div>
+      <div class="sum-item"><div class="sum-icon">🎬</div><div class="sum-title"><span class="en-only">Speech Events</span><span class="vi-only">Sự kiện lời nói</span></div><div class="sum-text"><span class="en-only">Context + sequence of utterances; pre-requests.</span><span class="vi-only">Ngữ cảnh + chuỗi phát ngôn; tiền yêu cầu.</span></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  <strong>Group 6 · Nhóm 6</strong> &nbsp;|&nbsp; Dương Minh Mẫn · Nguyễn Việt Đức · Hồ Thị Thu Vân · Bùi Thái Nguyên<br>
+  <span style="font-size:12px;">Lecturer: M.A. Nguyễn Ngọc Anh &nbsp;·&nbsp; PRAGMATICS (EN411801) — Chapter 6: Speech Acts and Events</span><br>
+  <span style="font-size:11px;">Source: Yule (1996) · Austin (1962) · Searle (1979)</span>
+</div>
+
+</div>
+
+<button class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+function setLang(lang) {
+  document.body.classList.toggle('lang-vi', lang === 'vi');
+  document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+  document.getElementById('btn-vi').classList.toggle('active', lang === 'vi');
+  document.documentElement.lang = lang;
+  try { localStorage.setItem('pref-lang', lang); } catch(e) {}
+  buildQuiz(true);
+}
+function goTo(id) { document.querySelector(id).scrollIntoView({behavior:'smooth'}); }
+
+window.addEventListener('scroll', function() {
+  var el = document.documentElement;
+  var top = el.scrollTop || document.body.scrollTop;
+  document.getElementById('progress').style.width = (top / (el.scrollHeight - el.clientHeight) * 100) + '%';
+  document.getElementById('backTop').classList.toggle('visible', top > 300);
+  var ids = ['#acts','#dim','#ifid','#felicity','#perf','#class','#direct','#events','#quiz'];
+  var pills = document.querySelectorAll('.nav-pill');
+  var cur = 0;
+  ids.forEach(function(id,i){ var e=document.querySelector(id); if (e && e.offsetTop <= top + 90) cur = i; });
+  pills.forEach(function(p,i){ p.classList.toggle('active', i===cur); });
+});
+
+/* QUIZ */
+var QUIZ = [
+ {q:{en:'"I\'ve just made some coffee" said to offer coffee is which dimension?',vi:'"I\'ve just made some coffee" nói để mời cà phê thuộc bình diện nào?'},
+  o:{en:['Locutionary act','Illocutionary act','Perlocutionary act'],vi:['Hành động tạo lời','Hành động tại lời','Hành động xuyên lời']},a:1,
+  e:{en:'The offer is the communicative function (force) = illocutionary.',vi:'Lời mời là chức năng giao tiếp (lực) = tại lời.'}},
+ {q:{en:'Which dimension is the intended EFFECT on the hearer?',vi:'Bình diện nào là HIỆU QUẢ dự định lên người nghe?'},
+  o:{en:['Locutionary','Illocutionary','Perlocutionary'],vi:['Tạo lời','Tại lời','Xuyên lời']},a:2,
+  e:{en:'Perlocutionary = effect on hearer\'s understanding, feelings, behavior.',vi:'Xuyên lời = hiệu quả lên nhận thức, cảm xúc, hành vi người nghe.'}},
+ {q:{en:'Which is NOT an IFID?',vi:'Cái nào KHÔNG phải IFID?'},
+  o:{en:['Intonation','Word order','The hearer\'s age','Performative verb'],vi:['Ngữ điệu','Trật tự từ','Tuổi của người nghe','Động từ ngữ vi']},a:2,
+  e:{en:'IFIDs: Vp, word order, stress, intonation, voice quality.',vi:'IFIDs: Vp, trật tự từ, trọng âm, ngữ điệu, chất giọng.'}},
+ {q:{en:'"I sentence you to six months in prison" said by an ordinary person fails because of…',vi:'"I sentence you to six months in prison" do người bình thường nói bị thất bại vì…'},
+  o:{en:['Wrong grammar','Missing felicity conditions (authority)','Wrong intonation'],vi:['Sai ngữ pháp','Thiếu điều kiện thích hợp (thẩm quyền)','Sai ngữ điệu']},a:1,
+  e:{en:'Speaker lacks the institutional authority required.',vi:'Người nói thiếu thẩm quyền thể chế cần thiết.'}},
+ {q:{en:'The essential condition of a PROMISE is that it…',vi:'Điều kiện cốt yếu của LỜI HỨA là…'},
+  o:{en:['creates an obligation to act','expresses a feeling','describes the world','shows the speaker is polite'],vi:['tạo nghĩa vụ phải làm','bày tỏ cảm xúc','mô tả thế giới','cho thấy người nói lịch sự']},a:0,
+  e:{en:'Speaker moves from non-obligation to obligation.',vi:'Người nói chuyển từ không có nghĩa vụ sang có nghĩa vụ.'}},
+ {q:{en:'"Sorry I\'m late." is…',vi:'"Sorry I\'m late." là…'},
+  o:{en:['an explicit performative','an implicit (primary) performative','not a speech act'],vi:['ngữ vi tường minh','ngữ vi ẩn (sơ cấp)','không phải hành động lời nói']},a:1,
+  e:{en:'No performative verb ("apologize"), but the apology is inferred.',vi:'Không có động từ "apologize" nhưng lời xin lỗi được suy ra.'}},
+ {q:{en:'"The earth is flat." is classified as a…',vi:'"The earth is flat." được phân loại là…'},
+  o:{en:['Declaration','Representative','Expressive','Commissive'],vi:['Tuyên bố','Biểu hiện','Biểu cảm','Cam kết']},a:1,
+  e:{en:'It states what the speaker believes — truth of content doesn\'t matter.',vi:'Nêu điều người nói tin — nội dung đúng hay sai không quan trọng.'}},
+ {q:{en:'Which type has direction of fit "Words change the world"?',vi:'Loại nào có hướng khớp "Lời nói thay đổi thế giới"?'},
+  o:{en:['Directives','Commissives','Declarations','Expressives'],vi:['Điều khiển','Cam kết','Tuyên bố','Biểu cảm']},a:2,
+  e:{en:'E.g. "You\'re out!" by a referee.',vi:'Vd: trọng tài nói "You\'re out!".'}},
+ {q:{en:'"I\'ll be back." is mainly a…',vi:'"I\'ll be back." chủ yếu là…'},
+  o:{en:['Directive','Commissive','Representative'],vi:['Điều khiển','Cam kết','Biểu hiện']},a:1,
+  e:{en:'Speaker commits to a future action (S intends X).',vi:'Người nói cam kết hành động tương lai (S intends X).'}},
+ {q:{en:'"Could you pass the salt?" is a(n)…',vi:'"Could you pass the salt?" là…'},
+  o:{en:['direct question about ability only','indirect request','declaration'],vi:['câu hỏi trực tiếp chỉ về khả năng','yêu cầu gián tiếp','tuyên bố']},a:1,
+  e:{en:'Interrogative form, but function = request.',vi:'Hình thức nghi vấn nhưng chức năng = yêu cầu.'}},
+ {q:{en:'In the computer conversation, "Do you have a minute?" functions as a…',vi:'Trong hội thoại về máy tính, "Do you have a minute?" đóng vai trò…'},
+  o:{en:['complaint','pre-request','apology','warning'],vi:['phàn nàn','tiền yêu cầu','xin lỗi','cảnh báo']},a:1,
+  e:{en:'It checks availability and prepares the unstated request.',vi:'Kiểm tra thời gian rảnh, mở đường cho yêu cầu chưa nói ra.'}},
+ {q:{en:'Why does "This tea is really cold!" differ in winter vs summer?',vi:'Vì sao "This tea is really cold!" khác nghĩa giữa mùa đông và mùa hè?'},
+  o:{en:['Different words','The speech event/context differs','Different grammar'],vi:['Khác từ ngữ','Sự kiện/ngữ cảnh khác nhau','Khác ngữ pháp']},a:1,
+  e:{en:'Complaint vs praise — interpretation depends on the speech event.',vi:'Phàn nàn vs khen — cách hiểu phụ thuộc sự kiện lời nói.'}}
+];
+var answered = 0, correct = 0, state = {};
+function curLang(){ return document.body.classList.contains('lang-vi') ? 'vi' : 'en'; }
+function buildQuiz(keep) {
+  if (!keep) { answered = 0; correct = 0; state = {}; }
+  var L = curLang(), box = document.getElementById('quizBox'), html = '';
+  QUIZ.forEach(function(item, qi) {
+    html += '<div class="quiz-q"><div class="quiz-text">' + (qi+1) + '. ' + item.q[L] + '</div><div class="quiz-opts">';
+    item.o[L].forEach(function(opt, oi) {
+      var cls = '', dis = '';
+      if (state[qi] !== undefined) {
+        dis = ' disabled';
+        if (oi === item.a) cls = ' correct';
+        else if (oi === state[qi]) cls = ' wrong';
+      }
+      html += '<button class="quiz-opt' + cls + '"' + dis + ' onclick="pick(' + qi + ',' + oi + ')">' + opt + '</button>';
+    });
+    html += '</div><div class="quiz-exp" id="exp' + qi + '"' + (state[qi] !== undefined ? ' style="display:block"' : '') + '>💡 ' + item.e[L] + '</div></div>';
+  });
+  box.innerHTML = html;
+  updateScore();
+}
+function pick(qi, oi) {
+  if (state[qi] !== undefined) return;
+  state[qi] = oi; answered++;
+  if (oi === QUIZ[qi].a) correct++;
+  buildQuiz(true);
+}
+function updateScore() {
+  var L = curLang();
+  document.getElementById('quizScore').textContent = (L==='vi' ? 'Điểm: ' : 'Score: ') + correct + ' / ' + QUIZ.length + ' (' + answered + (L==='vi' ? ' câu đã làm)' : ' answered)');
+}
+
+(function(){
+  var saved = null;
+  try { saved = localStorage.getItem('pref-lang'); } catch(e) {}
+  buildQuiz();
+  if (saved === 'vi') setLang('vi');
+})();
+</script>
+</body>
+</html>
